@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SUNRISE HEALTH CARE INC | Community Health &amp; Wellness Nonprofit</title>
-  <meta name="description" content="SUNRISE HEALTH CARE INC (EIN: 99-0505549) is a nonprofit healthcare organization dedicated to compassionate, equitable community care in Aurora, Colorado." />
+  <meta name="description" content="SUNRISE HEALTH CARE INC (EIN: 99-0505549) is a 501(c)(3) nonprofit healthcare organization serving Aurora, Colorado at 11111 E Mississippi Avenue, Aurora CO 80012." />
 
   <!-- Google Fonts: Plus Jakarta Sans & Lora -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -19,14 +19,15 @@
         extend: {
           colors: {
             sunrise: {
-              teal: '#0F3D3E',
-              tealLight: '#18585A',
-              amber: '#E07A5F',
-              amberHover: '#C9654B',
-              gold: '#F4A261',
-              cream: '#FAF9F6',
-              sand: '#F2EFE9',
-              slate: '#1E293B'
+              teal: '#0f4c5c',
+              tealDark: '#0a3642',
+              tealLight: '#17667a',
+              amber: '#e38b29',
+              amberHover: '#c9761c',
+              gold: '#f4a261',
+              cream: '#fdfaf6',
+              sand: '#f4efe6',
+              slate: '#1e293b'
             }
           },
           fontFamily: {
@@ -37,17 +38,70 @@
       }
     };
   </script>
+
+  <!-- Explicit Core CSS for 100% Reliable Page Switching & Layout Fallback -->
+  <style>
+    :root {
+      --sunrise-teal: #0f4c5c;
+      --sunrise-teal-dark: #0a3642;
+      --sunrise-amber: #e38b29;
+      --sunrise-cream: #fdfaf6;
+      --sunrise-sand: #f4efe6;
+      --sunrise-slate: #1e293b;
+    }
+
+    body {
+      background-color: var(--sunrise-cream);
+      color: var(--sunrise-slate);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      margin: 0;
+    }
+
+    /* Rock-solid SPA page visibility rules */
+    .page-view {
+      display: none;
+    }
+
+    .page-view.active {
+      display: block;
+      animation: pageFadeIn 0.25s ease-out;
+    }
+
+    @keyframes pageFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Active nav link styling independent of Tailwind load timing */
+    .nav-link.active-nav {
+      background-color: rgba(15, 76, 92, 0.12);
+      color: #0f4c5c;
+      font-weight: 700;
+    }
+
+    .mobile-nav-link.active-nav {
+      background-color: rgba(15, 76, 92, 0.12);
+      color: #0f4c5c;
+      font-weight: 700;
+    }
+  </style>
 </head>
 <body class="bg-sunrise-cream text-sunrise-slate font-sans antialiased flex flex-col min-h-screen selection:bg-sunrise-amber selection:text-white">
 
   <!-- Top Nonprofit Identification Bar -->
-  <div class="bg-sunrise-teal text-white/90 text-xs py-2 px-4 border-b border-white/10">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-1 text-center sm:text-left">
+  <div class="bg-sunrise-tealDark text-white/95 text-xs py-2 px-4 border-b border-white/10">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-1.5 text-center sm:text-left">
       <div class="flex flex-wrap items-center justify-center sm:justify-start gap-x-4 gap-y-1">
         <span class="font-semibold tracking-wide text-sunrise-gold">501(c)(3) Nonprofit Organization</span>
-        <span class="hidden sm:inline text-white/40">|</span>
-        <span>EIN: <strong class="font-medium text-white">99-0505549</strong></span>
-        <span class="hidden md:inline text-white/40">|</span>
+        <span class="hidden sm:inline text-white/35">|</span>
+        <span>EIN: <strong class="font-semibold text-white">99-0505549</strong></span>
+        <span class="hidden md:inline text-white/35">|</span>
         <span class="hidden md:inline">11111 E MISSISSIPPI AVENUE, AURORA CO 80012</span>
       </div>
       <div class="flex items-center gap-3">
@@ -59,54 +113,54 @@
   </div>
 
   <!-- Primary Sticky Navigation -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200/80 shadow-sm">
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200/90 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex justify-between items-center h-20">
         <!-- Brand Logo -->
-        <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left group focus:outline-none">
-          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-sunrise-teal to-sunrise-tealLight flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
-            <!-- Custom Sunrise Cross SVG Emblem -->
-            <svg class="w-7 h-7 text-sunrise-gold" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <a href="#home" onclick="navigateTo('home'); return false;" class="flex items-center gap-3 text-left group focus:outline-none">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-sunrise-teal to-sunrise-tealLight flex items-center justify-center shadow-md group-hover:scale-105 transition-transform shrink-0">
+            <!-- Custom Sunrise Health Emblem SVG -->
+            <svg class="w-7 h-7 text-sunrise-amber" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <circle cx="16" cy="17" r="6" fill="currentColor" />
               <path d="M16 4V8M7.5 8.5L10.3 11.3M24.5 8.5L21.7 11.3M4 17H8M24 17H28" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
               <path d="M5 23C9 21 13 21 16 23C19 25 23 25 27 23" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" />
             </svg>
           </div>
           <div>
-            <span class="block font-serif font-bold text-lg sm:text-xl tracking-tight text-sunrise-teal leading-tight">
+            <span class="block font-serif font-bold text-base sm:text-xl tracking-tight text-sunrise-teal leading-tight">
               SUNRISE HEALTH CARE INC
             </span>
-            <span class="block text-[11px] font-medium uppercase tracking-widest text-sunrise-amber">
+            <span class="block text-[11px] font-semibold uppercase tracking-widest text-sunrise-amber">
               sunrisehealthcareinc.bond
             </span>
           </div>
-        </button>
+        </a>
 
         <!-- Desktop Navigation Links -->
         <nav class="hidden md:flex items-center gap-1 lg:gap-2" aria-label="Main Navigation">
-          <button onclick="navigateTo('home')" data-nav="home" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors">
+          <a href="#home" onclick="navigateTo('home'); return false;" data-nav="home" class="nav-link active-nav px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-sunrise-teal hover:bg-sunrise-sand transition-colors">
             Home
-          </button>
-          <button onclick="navigateTo('about')" data-nav="about" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors">
+          </a>
+          <a href="#about" onclick="navigateTo('about'); return false;" data-nav="about" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-sunrise-teal hover:bg-sunrise-sand transition-colors">
             About Us
-          </button>
-          <button onclick="navigateTo('contact')" data-nav="contact" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors">
+          </a>
+          <a href="#contact" onclick="navigateTo('contact'); return false;" data-nav="contact" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-sunrise-teal hover:bg-sunrise-sand transition-colors">
             Contact Us
-          </button>
-          <button onclick="navigateTo('privacy')" data-nav="privacy" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors">
+          </a>
+          <a href="#privacy" onclick="navigateTo('privacy'); return false;" data-nav="privacy" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-sunrise-teal hover:bg-sunrise-sand transition-colors">
             Privacy Policy
-          </button>
-          <button onclick="navigateTo('terms')" data-nav="terms" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors">
+          </a>
+          <a href="#terms" onclick="navigateTo('terms'); return false;" data-nav="terms" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-sunrise-teal hover:bg-sunrise-sand transition-colors">
             Terms of Use
-          </button>
-          <button onclick="navigateTo('contact')" class="ml-3 px-5 py-2.5 rounded-xl bg-sunrise-amber hover:bg-sunrise-amberHover text-white text-sm font-semibold shadow-sm hover:shadow transition-all">
-            Get Support
-          </button>
+          </a>
+          <a href="#contact" onclick="navigateTo('contact'); return false;" class="ml-2 px-5 py-2.5 rounded-xl bg-sunrise-amber hover:bg-sunrise-amberHover text-white text-sm font-semibold shadow-sm hover:shadow transition-all">
+            Get Care &amp; Support
+          </a>
         </nav>
 
         <!-- Mobile Menu Button -->
         <div class="md:hidden">
-          <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-expanded="false" aria-label="Toggle Menu" class="p-3 rounded-xl text-sunrise-teal hover:bg-sunrise-sand transition-colors focus:outline-none">
+          <button id="mobile-menu-btn" type="button" onclick="toggleMobileMenu()" aria-expanded="false" aria-label="Toggle Menu" class="p-3 rounded-xl text-sunrise-teal hover:bg-sunrise-sand transition-colors focus:outline-none">
             <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
             </svg>
@@ -120,25 +174,25 @@
 
     <!-- Mobile Navigation Drawer -->
     <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-stone-200 px-4 pt-3 pb-5 space-y-1.5 shadow-lg">
-      <button onclick="navigateTo('home')" data-nav="home" class="mobile-nav-link block w-full text-left px-4 py-3 rounded-xl text-base font-semibold">
+      <a href="#home" onclick="navigateTo('home'); return false;" data-nav="home" class="mobile-nav-link active-nav block w-full text-left px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-sunrise-sand">
         Home
-      </button>
-      <button onclick="navigateTo('about')" data-nav="about" class="mobile-nav-link block w-full text-left px-4 py-3 rounded-xl text-base font-semibold">
+      </a>
+      <a href="#about" onclick="navigateTo('about'); return false;" data-nav="about" class="mobile-nav-link block w-full text-left px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-sunrise-sand">
         About Us
-      </button>
-      <button onclick="navigateTo('contact')" data-nav="contact" class="mobile-nav-link block w-full text-left px-4 py-3 rounded-xl text-base font-semibold">
+      </a>
+      <a href="#contact" onclick="navigateTo('contact'); return false;" data-nav="contact" class="mobile-nav-link block w-full text-left px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-sunrise-sand">
         Contact Us
-      </button>
-      <button onclick="navigateTo('privacy')" data-nav="privacy" class="mobile-nav-link block w-full text-left px-4 py-3 rounded-xl text-base font-semibold">
+      </a>
+      <a href="#privacy" onclick="navigateTo('privacy'); return false;" data-nav="privacy" class="mobile-nav-link block w-full text-left px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-sunrise-sand">
         Privacy Policy
-      </button>
-      <button onclick="navigateTo('terms')" data-nav="terms" class="mobile-nav-link block w-full text-left px-4 py-3 rounded-xl text-base font-semibold">
+      </a>
+      <a href="#terms" onclick="navigateTo('terms'); return false;" data-nav="terms" class="mobile-nav-link block w-full text-left px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-sunrise-sand">
         Terms of Use
-      </button>
+      </a>
       <div class="pt-2">
-        <button onclick="navigateTo('contact')" class="w-full py-3 rounded-xl bg-sunrise-amber text-white font-semibold text-center shadow">
-          Contact Our Team
-        </button>
+        <a href="#contact" onclick="navigateTo('contact'); return false;" class="block w-full py-3 rounded-xl bg-sunrise-amber text-white font-semibold text-center shadow">
+          Get Care &amp; Support
+        </a>
       </div>
     </div>
   </header>
@@ -149,7 +203,7 @@
     <!-- =========================================================
          PAGE 1: HOME
     ========================================================== -->
-    <section id="page-home" class="page-view">
+    <section id="page-home" class="page-view active" style="display: block;">
       <!-- Hero Section -->
       <div class="relative overflow-hidden bg-gradient-to-b from-sunrise-sand via-sunrise-cream to-white pt-10 pb-16 lg:pt-16 lg:pb-24">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -158,36 +212,21 @@
             <div class="lg:col-span-6 space-y-6">
               <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sunrise-teal/10 text-sunrise-teal text-xs sm:text-sm font-semibold">
                 <span class="w-2 h-2 rounded-full bg-sunrise-amber animate-pulse"></span>
-                Serving Aurora &amp; Greater Colorado Communities
+                501(c)(3) Community Health Nonprofit &bull; Aurora, CO
               </div>
               <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-sunrise-teal leading-tight">
                 Compassionate Care &amp; Brighter Health Outcomes for Every Neighbor.
               </h1>
               <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
-                <strong>SUNRISE HEALTH CARE INC</strong> is a community-centered nonprofit organization dedicated to breaking down barriers to preventive healthcare, wellness education, and family support services.
+                <strong>SUNRISE HEALTH CARE INC</strong> is a community-rooted nonprofit dedicated to eliminating barriers to preventive healthcare, wellness education, and patient advocacy across Aurora, Colorado.
               </p>
               <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
-                <button onclick="navigateTo('about')" class="px-6 py-3.5 rounded-xl bg-sunrise-teal hover:bg-sunrise-tealLight text-white font-semibold shadow-md hover:shadow-lg transition-all text-center">
-                  Explore Our Mission
-                </button>
-                <button onclick="navigateTo('contact')" class="px-6 py-3.5 rounded-xl bg-white hover:bg-sunrise-sand text-sunrise-teal border border-stone-300 font-semibold transition-all text-center">
-                  Reach Out to Us
-                </button>
-              </div>
-              <!-- Trust Badges -->
-              <div class="pt-4 border-t border-stone-200/80 grid grid-cols-3 gap-4">
-                <div>
-                  <p class="font-serif text-2xl sm:text-3xl font-bold text-sunrise-teal">100%</p>
-                  <p class="text-xs sm:text-sm text-slate-600">Community Focused</p>
-                </div>
-                <div>
-                  <p class="font-serif text-2xl sm:text-3xl font-bold text-sunrise-amber">4 Core</p>
-                  <p class="text-xs sm:text-sm text-slate-600">Health Programs</p>
-                </div>
-                <div>
-                  <p class="font-serif text-xl sm:text-2xl font-bold text-sunrise-teal">99-0505549</p>
-                  <p class="text-xs sm:text-sm text-slate-600">Verified Federal EIN</p>
-                </div>
+                <a href="#contact" onclick="navigateTo('contact'); return false;" class="px-6 py-3.5 rounded-xl bg-sunrise-amber hover:bg-sunrise-amberHover text-white font-semibold shadow-md hover:shadow-lg transition-all text-center">
+                  Get Care &amp; Support
+                </a>
+                <a href="#about" onclick="navigateTo('about'); return false;" class="px-6 py-3.5 rounded-xl bg-sunrise-teal hover:bg-sunrise-tealLight text-white font-semibold shadow-sm transition-all text-center">
+                  Our Mission
+                </a>
               </div>
             </div>
 
@@ -196,8 +235,8 @@
               <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-stone-200">
                 <img
                   src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1200&q=80"
-                  alt="Compassionate healthcare professional consulting with a patient at Sunrise Health Care Inc"
-                  onerror="this.src='https://placehold.co/800x600/0F3D3E/FAF9F6?text=Sunrise+Health+Care+Community+Wellness'"
+                  alt="Healthcare clinician consulting warmly with a patient at Sunrise Health Care Inc"
+                  onerror="this.onerror=null;this.src='https://placehold.co/800x600/0f4c5c/fdfaf6?text=SUNRISE+HEALTH+CARE+INC';"
                   class="w-full h-[340px] sm:h-[440px] object-cover"
                 />
                 <div class="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 bg-white/95 backdrop-blur-md p-4 sm:p-5 rounded-2xl shadow-lg border border-stone-100">
@@ -208,27 +247,74 @@
                       </svg>
                     </div>
                     <div>
-                      <p class="text-sm font-bold text-sunrise-teal">Accessible Wellness in Aurora, CO</p>
-                      <p class="text-xs text-slate-600">Located at 11111 E Mississippi Avenue, Aurora CO 80012</p>
+                      <p class="text-sm font-bold text-sunrise-teal">Accessible Community Wellness in Aurora</p>
+                      <p class="text-xs text-slate-600">11111 E MISSISSIPPI AVENUE, AURORA CO 80012</p>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
+
+          <!-- Impact Highlights Bar -->
+          <div class="mt-14 bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-stone-200/80 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-sunrise-teal/10 text-sunrise-teal flex items-center justify-center shrink-0 font-bold">
+                501c3
+              </div>
+              <div>
+                <p class="font-serif font-bold text-sunrise-teal text-base">Registered Nonprofit</p>
+                <p class="text-xs text-slate-600 mt-0.5">Federal EIN: <strong>99-0505549</strong></p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-sunrise-amber/15 text-sunrise-amber flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </div>
+              <div>
+                <p class="font-serif font-bold text-sunrise-teal text-base">Aurora, CO Focus</p>
+                <p class="text-xs text-slate-600 mt-0.5">Serving local neighborhoods &amp; families</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-sunrise-teal/10 text-sunrise-teal flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <div>
+                <p class="font-serif font-bold text-sunrise-teal text-base">Preventive Care</p>
+                <p class="text-xs text-slate-600 mt-0.5">Early screenings &amp; wellness literacy</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-sunrise-amber/15 text-sunrise-amber flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                </svg>
+              </div>
+              <div>
+                <p class="font-serif font-bold text-sunrise-teal text-base">Patient Advocacy</p>
+                <p class="text-xs text-slate-600 mt-0.5">Compassionate resource navigation</p>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- Core Community Programs Section -->
+      <!-- Core Community Health Programs Section -->
       <div class="py-16 lg:py-24 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
-            <span class="text-xs font-bold uppercase tracking-widest text-sunrise-amber">Our Community Initiatives</span>
+            <span class="text-xs font-bold uppercase tracking-widest text-sunrise-amber">Our Community Programs</span>
             <h2 class="font-serif text-3xl sm:text-4xl font-bold text-sunrise-teal">
-              Holistic Programs Designed Around Real Needs
+              Holistic Care Designed Around Real Community Needs
             </h2>
             <p class="text-slate-600 text-base sm:text-lg">
-              At SUNRISE HEALTH CARE INC, we believe quality health education and preventive care belong to everyone, regardless of income or background.
+              At SUNRISE HEALTH CARE INC, we believe proactive health education, preventive screenings, and caring support belong to every household.
             </p>
           </div>
 
@@ -237,21 +323,21 @@
             <div class="bg-sunrise-cream rounded-2xl overflow-hidden border border-stone-200/80 shadow-sm hover:shadow-md transition-all flex flex-col">
               <img
                 src="https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=800&q=80"
-                alt="Preventive health screening and blood pressure check"
-                onerror="this.src='https://placehold.co/600x400/18585A/FFFFFF?text=Preventive+Screenings'"
+                alt="Primary and preventive health outreach consultation"
+                onerror="this.onerror=null;this.src='https://placehold.co/600x400/0f4c5c/ffffff?text=Primary+%26+Preventive+Outreach';"
                 class="w-full h-48 object-cover"
               />
               <div class="p-6 flex-grow flex flex-col justify-between space-y-4">
                 <div>
-                  <span class="inline-block px-2.5 py-1 rounded-md bg-sunrise-teal/10 text-sunrise-teal text-xs font-semibold mb-2">Early Detection</span>
-                  <h3 class="font-serif text-xl font-bold text-sunrise-teal mb-2">Preventive Care &amp; Screenings</h3>
+                  <span class="inline-block px-2.5 py-1 rounded-md bg-sunrise-teal/10 text-sunrise-teal text-xs font-semibold mb-2">Prevention First</span>
+                  <h3 class="font-serif text-xl font-bold text-sunrise-teal mb-2">Primary &amp; Preventive Health Outreach</h3>
                   <p class="text-sm text-slate-600 leading-relaxed">
-                    Free and low-cost blood pressure checks, glucose monitoring, cholesterol screenings, and health literacy workshops across local neighborhoods.
+                    Connecting Aurora residents with foundational wellness checkups, immunization guidance, and preventive care providers.
                   </p>
                 </div>
-                <button onclick="navigateTo('contact')" class="text-sm font-semibold text-sunrise-amber hover:text-sunrise-amberHover inline-flex items-center gap-1">
-                  Inquire about dates <span>&rarr;</span>
-                </button>
+                <a href="#contact" onclick="navigateTo('contact'); return false;" class="text-sm font-semibold text-sunrise-amber hover:text-sunrise-amberHover inline-flex items-center gap-1">
+                  Request outreach info <span>&rarr;</span>
+                </a>
               </div>
             </div>
 
@@ -260,7 +346,7 @@
               <img
                 src="https://images.unsplash.com/photo-1531983412531-1f49a365ffed?auto=format&fit=crop&w=800&q=80"
                 alt="Mother and child receiving family wellness support"
-                onerror="this.src='https://placehold.co/600x400/E07A5F/FFFFFF?text=Maternal+%26+Family+Wellness'"
+                onerror="this.onerror=null;this.src='https://placehold.co/600x400/e38b29/ffffff?text=Maternal+%26+Family+Wellness';"
                 class="w-full h-48 object-cover"
               />
               <div class="p-6 flex-grow flex flex-col justify-between space-y-4">
@@ -268,12 +354,12 @@
                   <span class="inline-block px-2.5 py-1 rounded-md bg-sunrise-amber/15 text-sunrise-amber text-xs font-semibold mb-2">Family Health</span>
                   <h3 class="font-serif text-xl font-bold text-sunrise-teal mb-2">Maternal &amp; Family Wellness</h3>
                   <p class="text-sm text-slate-600 leading-relaxed">
-                    Prenatal education, nutritional counseling, pediatric wellness navigation, and resource referrals for expectant parents and growing families.
+                    Prenatal education, nutritional counseling, pediatric wellness resources, and supportive care navigation for growing families.
                   </p>
                 </div>
-                <button onclick="navigateTo('contact')" class="text-sm font-semibold text-sunrise-amber hover:text-sunrise-amberHover inline-flex items-center gap-1">
+                <a href="#contact" onclick="navigateTo('contact'); return false;" class="text-sm font-semibold text-sunrise-amber hover:text-sunrise-amberHover inline-flex items-center gap-1">
                   Connect with a coordinator <span>&rarr;</span>
-                </button>
+                </a>
               </div>
             </div>
 
@@ -281,21 +367,21 @@
             <div class="bg-sunrise-cream rounded-2xl overflow-hidden border border-stone-200/80 shadow-sm hover:shadow-md transition-all flex flex-col">
               <img
                 src="https://images.unsplash.com/photo-1581579438747-1dc8d17bbce4?auto=format&fit=crop&w=800&q=80"
-                alt="Caregiver supporting an older adult smiling outdoors"
-                onerror="this.src='https://placehold.co/600x400/0F3D3E/FFFFFF?text=Senior+Health+Outreach'"
+                alt="Caregiver assisting an older adult with chronic care navigation"
+                onerror="this.onerror=null;this.src='https://placehold.co/600x400/0f4c5c/ffffff?text=Chronic+Care+Navigation';"
                 class="w-full h-48 object-cover"
               />
               <div class="p-6 flex-grow flex flex-col justify-between space-y-4">
                 <div>
-                  <span class="inline-block px-2.5 py-1 rounded-md bg-sunrise-teal/10 text-sunrise-teal text-xs font-semibold mb-2">Elder Care</span>
-                  <h3 class="font-serif text-xl font-bold text-sunrise-teal mb-2">Senior Health Outreach</h3>
+                  <span class="inline-block px-2.5 py-1 rounded-md bg-sunrise-teal/10 text-sunrise-teal text-xs font-semibold mb-2">Ongoing Support</span>
+                  <h3 class="font-serif text-xl font-bold text-sunrise-teal mb-2">Chronic Care Navigation</h3>
                   <p class="text-sm text-slate-600 leading-relaxed">
-                    Mobility wellness check-ins, medication management guidance, and social connection initiatives helping older adults age with dignity.
+                    Personalized guidance for managing hypertension, diabetes, and long-term health plans with dignity and clear understanding.
                   </p>
                 </div>
-                <button onclick="navigateTo('contact')" class="text-sm font-semibold text-sunrise-amber hover:text-sunrise-amberHover inline-flex items-center gap-1">
-                  Request senior resources <span>&rarr;</span>
-                </button>
+                <a href="#contact" onclick="navigateTo('contact'); return false;" class="text-sm font-semibold text-sunrise-amber hover:text-sunrise-amberHover inline-flex items-center gap-1">
+                  Get care navigation <span>&rarr;</span>
+                </a>
               </div>
             </div>
 
@@ -303,21 +389,21 @@
             <div class="bg-sunrise-cream rounded-2xl overflow-hidden border border-stone-200/80 shadow-sm hover:shadow-md transition-all flex flex-col">
               <img
                 src="https://images.unsplash.com/photo-1573497620053-ea5300f94f21?auto=format&fit=crop&w=800&q=80"
-                alt="Supportive counseling and mental health community group"
-                onerror="this.src='https://placehold.co/600x400/18585A/FFFFFF?text=Mental+Health+Support'"
+                alt="Community health education workshop and screenings"
+                onerror="this.onerror=null;this.src='https://placehold.co/600x400/e38b29/ffffff?text=Health+Education+%26+Screenings';"
                 class="w-full h-48 object-cover"
               />
               <div class="p-6 flex-grow flex flex-col justify-between space-y-4">
                 <div>
-                  <span class="inline-block px-2.5 py-1 rounded-md bg-sunrise-amber/15 text-sunrise-amber text-xs font-semibold mb-2">Whole-Person Care</span>
-                  <h3 class="font-serif text-xl font-bold text-sunrise-teal mb-2">Mental Health Support</h3>
+                  <span class="inline-block px-2.5 py-1 rounded-md bg-sunrise-amber/15 text-sunrise-amber text-xs font-semibold mb-2">Public Literacy</span>
+                  <h3 class="font-serif text-xl font-bold text-sunrise-teal mb-2">Health Education &amp; Screenings</h3>
                   <p class="text-sm text-slate-600 leading-relaxed">
-                    Stigma-free peer support circles, stress-reduction workshops, and warm handoffs to licensed behavioral health providers in Aurora.
+                    Neighborhood blood pressure and glucose screenings paired with culturally responsive wellness workshops across Aurora.
                   </p>
                 </div>
-                <button onclick="navigateTo('contact')" class="text-sm font-semibold text-sunrise-amber hover:text-sunrise-amberHover inline-flex items-center gap-1">
-                  Learn about workshops <span>&rarr;</span>
-                </button>
+                <a href="#contact" onclick="navigateTo('contact'); return false;" class="text-sm font-semibold text-sunrise-amber hover:text-sunrise-amberHover inline-flex items-center gap-1">
+                  View upcoming workshops <span>&rarr;</span>
+                </a>
               </div>
             </div>
           </div>
@@ -337,16 +423,16 @@
                   Together, We Can Build a Healthier, More Resilient Aurora.
                 </h2>
                 <p class="text-white/85 text-base sm:text-lg max-w-2xl">
-                  Whether you are seeking community health resources, looking to volunteer your clinical or administrative skills, or interested in nonprofit partnerships, our doors are open.
+                  Whether you are seeking patient assistance, volunteering your clinical or community outreach skills, or exploring nonprofit partnerships, our team is ready to connect.
                 </p>
               </div>
               <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3.5">
-                <button onclick="navigateTo('contact')" class="w-full py-4 px-6 rounded-xl bg-sunrise-amber hover:bg-sunrise-amberHover text-white font-bold text-center shadow-lg transition-all">
+                <a href="#contact" onclick="navigateTo('contact'); return false;" class="w-full py-4 px-6 rounded-xl bg-sunrise-amber hover:bg-sunrise-amberHover text-white font-bold text-center shadow-lg transition-all">
                   Contact Us Today
-                </button>
-                <button onclick="navigateTo('about')" class="w-full py-3.5 px-6 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-center border border-white/20 transition-all">
-                  Read Our Full Story
-                </button>
+                </a>
+                <a href="#about" onclick="navigateTo('about'); return false;" class="w-full py-3.5 px-6 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-center border border-white/20 transition-all">
+                  Learn About Our Mission
+                </a>
               </div>
             </div>
           </div>
@@ -357,21 +443,21 @@
     <!-- =========================================================
          PAGE 2: ABOUT US
     ========================================================== -->
-    <section id="page-about" class="page-view hidden">
-      <!-- Page Header -->
+    <section id="page-about" class="page-view">
+      <!-- Dedicated Page Banner -->
       <div class="bg-sunrise-teal text-white py-14 sm:py-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center max-w-3xl">
-          <span class="text-xs font-bold uppercase tracking-widest text-sunrise-gold">About Our Organization</span>
+          <span class="text-xs font-bold uppercase tracking-widest text-sunrise-gold">About Our Nonprofit</span>
           <h1 class="font-serif text-3xl sm:text-5xl font-bold mt-2 mb-4">
             Rooted in Compassion, Driven by Health Equity
           </h1>
           <p class="text-white/85 text-base sm:text-lg leading-relaxed">
-            SUNRISE HEALTH CARE INC (EIN: 99-0505549) works at the intersection of community outreach, preventive health education, and compassionate navigation in Aurora, Colorado.
+            SUNRISE HEALTH CARE INC (EIN: 99-0505549) advances accessible preventive healthcare, community wellness literacy, and patient advocacy in Aurora, Colorado.
           </p>
         </div>
       </div>
 
-      <!-- Story & Image Split -->
+      <!-- Story & Healthcare Team Photo Split -->
       <div class="py-16 lg:py-24 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -379,22 +465,22 @@
               <div class="rounded-3xl overflow-hidden shadow-xl border border-stone-200">
                 <img
                   src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=1200&q=80"
-                  alt="Diverse community health team joining hands in unity"
-                  onerror="this.src='https://placehold.co/800x600/0F3D3E/FFFFFF?text=Our+Mission+and+Community'"
+                  alt="Healthcare and community outreach team standing together in unity"
+                  onerror="this.onerror=null;this.src='https://placehold.co/800x600/0f4c5c/ffffff?text=Our+Mission+%26+Team';"
                   class="w-full h-[360px] sm:h-[430px] object-cover"
                 />
               </div>
             </div>
             <div class="lg:col-span-6 space-y-6">
-              <span class="text-xs font-bold uppercase tracking-widest text-sunrise-amber">Who We Are</span>
+              <span class="text-xs font-bold uppercase tracking-widest text-sunrise-amber">Our Story</span>
               <h2 class="font-serif text-3xl font-bold text-sunrise-teal">
                 A New Dawn for Accessible Community Healthcare
               </h2>
               <p class="text-slate-600 leading-relaxed">
-                Founded to address persistent gaps in preventive care and health literacy, <strong>SUNRISE HEALTH CARE INC</strong> serves individuals and families across Aurora, Colorado from our headquarters at <strong>11111 E Mississippi Avenue, Aurora CO 80012</strong>.
+                Founded to close critical gaps in preventive care and health navigation, <strong>SUNRISE HEALTH CARE INC</strong> serves individuals and families across Aurora, Colorado from our office at <strong>11111 E MISSISSIPPI AVENUE, AURORA CO 80012</strong>.
               </p>
               <p class="text-slate-600 leading-relaxed">
-                We recognize that true wellness extends beyond the clinic walls. Cultural understanding, trusted neighborhood relationships, language accessibility, and proactive education are essential to helping people thrive.
+                We believe lasting wellness begins long before an emergency room visit. By combining trusted neighborhood relationships, culturally respectful education, and hands-on resource navigation, we empower neighbors to take charge of their health.
               </p>
 
               <!-- Mission & Vision Cards -->
@@ -402,13 +488,13 @@
                 <div class="p-5 rounded-2xl bg-sunrise-cream border border-stone-200">
                   <h3 class="font-serif font-bold text-lg text-sunrise-teal mb-1.5">Our Mission</h3>
                   <p class="text-sm text-slate-600 leading-relaxed">
-                    To empower underserved individuals and families through accessible preventive health programs, compassionate guidance, and community-wide wellness education.
+                    To empower underserved individuals and families through accessible preventive health programs, compassionate advocacy, and community-wide wellness education.
                   </p>
                 </div>
                 <div class="p-5 rounded-2xl bg-sunrise-cream border border-stone-200">
                   <h3 class="font-serif font-bold text-lg text-sunrise-teal mb-1.5">Our Vision</h3>
                   <p class="text-sm text-slate-600 leading-relaxed">
-                    A vibrant community where every resident—regardless of socioeconomic status—has the knowledge, resources, and support to live a healthy life.
+                    A thriving Aurora community where every resident—regardless of income or background—has the support and knowledge needed to live a healthy life.
                   </p>
                 </div>
               </div>
@@ -417,113 +503,110 @@
         </div>
       </div>
 
-      <!-- Core Values -->
+      <!-- Four Core Values -->
       <div class="py-16 bg-sunrise-cream border-y border-stone-200/80">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="text-center max-w-2xl mx-auto mb-12">
-            <span class="text-xs font-bold uppercase tracking-widest text-sunrise-amber">What Guides Us</span>
-            <h2 class="font-serif text-3xl font-bold text-sunrise-teal mt-1">Our Four Core Values</h2>
+            <span class="text-xs font-bold uppercase tracking-widest text-sunrise-amber">Our Guiding Principles</span>
+            <h2 class="font-serif text-3xl font-bold text-sunrise-teal mt-1">Four Core Values</h2>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-200/70">
               <div class="w-10 h-10 rounded-xl bg-sunrise-amber/15 text-sunrise-amber flex items-center justify-center font-serif font-bold text-lg mb-4">01</div>
               <h3 class="font-serif text-xl font-bold text-sunrise-teal mb-2">Compassion</h3>
-              <p class="text-sm text-slate-600 leading-relaxed">We listen without judgment and treat every community member with warmth, respect, and human dignity.</p>
+              <p class="text-sm text-slate-600 leading-relaxed">We listen with empathy and welcome every neighbor with warmth, respect, and human dignity.</p>
             </div>
             <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-200/70">
               <div class="w-10 h-10 rounded-xl bg-sunrise-teal/10 text-sunrise-teal flex items-center justify-center font-serif font-bold text-lg mb-4">02</div>
               <h3 class="font-serif text-xl font-bold text-sunrise-teal mb-2">Equity</h3>
-              <p class="text-sm text-slate-600 leading-relaxed">We actively work to remove financial, linguistic, and systemic obstacles that prevent fair access to care.</p>
+              <p class="text-sm text-slate-600 leading-relaxed">We actively remove financial, linguistic, and systemic barriers that stand in the way of fair healthcare access.</p>
             </div>
             <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-200/70">
               <div class="w-10 h-10 rounded-xl bg-sunrise-amber/15 text-sunrise-amber flex items-center justify-center font-serif font-bold text-lg mb-4">03</div>
-              <h3 class="font-serif text-xl font-bold text-sunrise-teal mb-2">Integrity</h3>
-              <p class="text-sm text-slate-600 leading-relaxed">As a registered nonprofit (EIN: 99-0505549), we uphold rigorous ethical standards, privacy, and financial transparency.</p>
+              <h3 class="font-serif text-xl font-bold text-sunrise-teal mb-2">Transparency</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">Operating under Federal EIN 99-0505549, we uphold strict ethical governance, privacy, and donor stewardship.</p>
             </div>
             <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-200/70">
               <div class="w-10 h-10 rounded-xl bg-sunrise-teal/10 text-sunrise-teal flex items-center justify-center font-serif font-bold text-lg mb-4">04</div>
-              <h3 class="font-serif text-xl font-bold text-sunrise-teal mb-2">Community</h3>
-              <p class="text-sm text-slate-600 leading-relaxed">We collaborate with local clinics, educators, and families so our programs reflect the real voices of Aurora.</p>
+              <h3 class="font-serif text-xl font-bold text-sunrise-teal mb-2">Community Empowerment</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">We equip residents with practical health literacy so families can advocate confidently for their well-being.</p>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Care & Outreach Team Section -->
+      <!-- Leadership & Governance Stewardship -->
       <div class="py-16 lg:py-24 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="text-center max-w-2xl mx-auto mb-14">
-            <span class="text-xs font-bold uppercase tracking-widest text-sunrise-amber">Dedicated Professionals</span>
-            <h2 class="font-serif text-3xl font-bold text-sunrise-teal mt-1">Our Care &amp; Outreach Team</h2>
+            <span class="text-xs font-bold uppercase tracking-widest text-sunrise-amber">Stewardship &amp; Care Team</span>
+            <h2 class="font-serif text-3xl font-bold text-sunrise-teal mt-1">Leadership &amp; Governance Commitment</h2>
             <p class="text-slate-600 mt-2">
-              Experienced health educators, community navigators, and nonprofit administrators working together for public well-being.
+              Dedicated healthcare educators, patient advocates, and nonprofit directors serving Aurora, Colorado.
             </p>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <!-- Team Member 1 -->
             <div class="bg-sunrise-cream rounded-2xl overflow-hidden border border-stone-200/80 shadow-sm">
               <img
                 src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=800&q=80"
-                alt="Dr. Elena Vance, Director of Community Health Programs"
-                onerror="this.src='https://placehold.co/600x500/0F3D3E/FFFFFF?text=Community+Health+Director'"
+                alt="Clinical and Preventive Outreach Director"
+                onerror="this.onerror=null;this.src='https://placehold.co/600x500/0f4c5c/ffffff?text=Clinical+Outreach';"
                 class="w-full h-64 object-cover object-top"
               />
               <div class="p-6">
-                <h3 class="font-serif text-xl font-bold text-sunrise-teal">Community Health Leadership</h3>
-                <p class="text-xs font-semibold uppercase tracking-wider text-sunrise-amber mt-0.5 mb-3">Clinical &amp; Preventive Outreach</p>
+                <h3 class="font-serif text-xl font-bold text-sunrise-teal">Community Health Programs</h3>
+                <p class="text-xs font-semibold uppercase tracking-wider text-sunrise-amber mt-0.5 mb-3">Preventive Outreach &amp; Screenings</p>
                 <p class="text-sm text-slate-600 leading-relaxed">
-                  Overseeing evidence-based health screenings, chronic disease prevention education, and partnerships with local healthcare providers.
+                  Designing evidence-based wellness initiatives and coordinating preventive health screenings throughout Aurora neighborhoods.
                 </p>
               </div>
             </div>
 
-            <!-- Team Member 2 -->
             <div class="bg-sunrise-cream rounded-2xl overflow-hidden border border-stone-200/80 shadow-sm">
               <img
                 src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=800&q=80"
-                alt="Marcus Thorne, Patient Navigation Lead"
-                onerror="this.src='https://placehold.co/600x500/18585A/FFFFFF?text=Patient+Navigation+Lead'"
+                alt="Patient Advocacy and Family Care Navigator"
+                onerror="this.onerror=null;this.src='https://placehold.co/600x500/17667a/ffffff?text=Patient+Advocacy';"
                 class="w-full h-64 object-cover object-top"
               />
               <div class="p-6">
-                <h3 class="font-serif text-xl font-bold text-sunrise-teal">Family &amp; Care Navigation</h3>
-                <p class="text-xs font-semibold uppercase tracking-wider text-sunrise-amber mt-0.5 mb-3">Resource Access &amp; Advocacy</p>
+                <h3 class="font-serif text-xl font-bold text-sunrise-teal">Patient &amp; Family Advocacy</h3>
+                <p class="text-xs font-semibold uppercase tracking-wider text-sunrise-amber mt-0.5 mb-3">Care Navigation &amp; Referrals</p>
                 <p class="text-sm text-slate-600 leading-relaxed">
-                  Helping Aurora families navigate wellness resources, maternal support programs, and community social services with confidence.
+                  Helping families overcome healthcare barriers by connecting them with trusted clinics, maternal support, and social resources.
                 </p>
               </div>
             </div>
 
-            <!-- Team Member 3 -->
             <div class="bg-sunrise-cream rounded-2xl overflow-hidden border border-stone-200/80 shadow-sm">
               <img
                 src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=800&q=80"
-                alt="Sophia Chen, Nonprofit Operations and Governance"
-                onerror="this.src='https://placehold.co/600x500/E07A5F/FFFFFF?text=Operations+%26+Governance'"
+                alt="Nonprofit Governance and Operations Stewardship"
+                onerror="this.onerror=null;this.src='https://placehold.co/600x500/e38b29/ffffff?text=Nonprofit+Governance';"
                 class="w-full h-64 object-cover object-top"
               />
               <div class="p-6">
-                <h3 class="font-serif text-xl font-bold text-sunrise-teal">Nonprofit Governance</h3>
-                <p class="text-xs font-semibold uppercase tracking-wider text-sunrise-amber mt-0.5 mb-3">Stewardship &amp; Accountability</p>
+                <h3 class="font-serif text-xl font-bold text-sunrise-teal">Nonprofit Stewardship</h3>
+                <p class="text-xs font-semibold uppercase tracking-wider text-sunrise-amber mt-0.5 mb-3">Board Governance &amp; Compliance</p>
                 <p class="text-sm text-slate-600 leading-relaxed">
-                  Ensuring every grant, donation, and volunteer hour directly advances SUNRISE HEALTH CARE INC’s charitable mission.
+                  Upholding transparent financial oversight and charitable accountability under Federal EIN 99-0505549.
                 </p>
               </div>
             </div>
           </div>
 
-          <!-- Governance & Transparency Box -->
+          <!-- Governance Verification Box -->
           <div class="mt-14 bg-sunrise-sand rounded-3xl p-8 sm:p-10 border border-stone-200 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div class="space-y-2 max-w-2xl">
-              <h3 class="font-serif text-2xl font-bold text-sunrise-teal">Nonprofit Registration &amp; Transparency</h3>
+              <h3 class="font-serif text-2xl font-bold text-sunrise-teal">501(c)(3) Nonprofit Verification</h3>
               <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-                <strong>SUNRISE HEALTH CARE INC</strong> operates as a charitable nonprofit organization registered under Federal Employer Identification Number <strong>EIN: 99-0505549</strong>. Official correspondence may be directed to <strong>11111 E MISSISSIPPI AVENUE, AURORA CO 80012</strong> or via email at <a href="mailto:query@sunrisehealthcareinc.bond" class="text-sunrise-teal font-semibold underline">query@sunrisehealthcareinc.bond</a>.
+                <strong>SUNRISE HEALTH CARE INC</strong> is a registered charitable nonprofit organization with Federal Employer Identification Number <strong>EIN: 99-0505549</strong>, headquartered at <strong>11111 E MISSISSIPPI AVENUE, AURORA CO 80012</strong>. Official inquiries may be sent to <a href="mailto:query@sunrisehealthcareinc.bond" class="text-sunrise-teal font-semibold underline">query@sunrisehealthcareinc.bond</a>.
               </p>
             </div>
-            <button onclick="navigateTo('contact')" class="shrink-0 px-6 py-3.5 rounded-xl bg-sunrise-teal hover:bg-sunrise-tealLight text-white font-semibold transition-all shadow">
-              Request Organization Info
-            </button>
+            <a href="#contact" onclick="navigateTo('contact'); return false;" class="shrink-0 px-6 py-3.5 rounded-xl bg-sunrise-teal hover:bg-sunrise-tealLight text-white font-semibold transition-all shadow text-center">
+              Contact Our Team
+            </a>
           </div>
         </div>
       </div>
@@ -532,8 +615,8 @@
     <!-- =========================================================
          PAGE 3: CONTACT US
     ========================================================== -->
-    <section id="page-contact" class="page-view hidden">
-      <!-- Contact Header -->
+    <section id="page-contact" class="page-view">
+      <!-- Dedicated Header Banner -->
       <div class="bg-sunrise-teal text-white py-14 sm:py-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center max-w-3xl">
           <span class="text-xs font-bold uppercase tracking-widest text-sunrise-gold">Get In Touch</span>
@@ -541,28 +624,28 @@
             Contact SUNRISE HEALTH CARE INC
           </h1>
           <p class="text-white/85 text-base sm:text-lg leading-relaxed">
-            Have questions about our community health programs, nonprofit records, partnerships, or volunteering? Reach out directly using our official contact details below.
+            Reach out for patient assistance, community health programs, volunteer opportunities, or official nonprofit verification.
           </p>
         </div>
       </div>
 
-      <!-- Contact Details & Interactive Form -->
+      <!-- Contact Directory & Interactive Form -->
       <div class="py-16 lg:py-24 bg-sunrise-cream">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
 
-            <!-- Left Column: Official Nonprofit Contact Card -->
+            <!-- Left Column: Official Organization Directory Card & Location -->
             <div class="lg:col-span-5 space-y-6">
               <div class="bg-white rounded-3xl p-7 sm:p-8 shadow-md border border-stone-200/90 space-y-6">
                 <div>
                   <span class="inline-block px-3 py-1 rounded-full bg-sunrise-amber/15 text-sunrise-amber text-xs font-bold uppercase tracking-wider mb-2">
-                    Official Directory
+                    Official Organization Directory
                   </span>
                   <h2 class="font-serif text-2xl font-bold text-sunrise-teal">
                     SUNRISE HEALTH CARE INC
                   </h2>
                   <p class="text-sm text-slate-500 mt-1">
-                    Official Web Domain: <span class="font-medium text-sunrise-teal">sunrisehealthcareinc.bond</span>
+                    Official Domain: <span class="font-semibold text-sunrise-teal">sunrisehealthcareinc.bond</span>
                   </p>
                 </div>
 
@@ -580,22 +663,28 @@
                     </div>
                   </div>
 
-                  <!-- Email -->
+                  <!-- Official Email + One-Click Copy Button -->
                   <div class="flex items-start gap-4">
                     <div class="w-11 h-11 rounded-xl bg-sunrise-amber/15 text-sunrise-amber flex items-center justify-center shrink-0">
                       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                       </svg>
                     </div>
-                    <div>
+                    <div class="min-w-0 flex-1">
                       <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Official Email</p>
                       <a href="mailto:query@sunrisehealthcareinc.bond" class="text-base font-bold text-sunrise-teal hover:text-sunrise-amber transition-colors break-all mt-0.5 block">
                         query@sunrisehealthcareinc.bond
                       </a>
+                      <button type="button" onclick="copyEmailAddress()" class="mt-2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sunrise-sand hover:bg-stone-200/80 text-sunrise-teal text-xs font-semibold transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                        </svg>
+                        <span id="copy-email-text">Copy Email</span>
+                      </button>
                     </div>
                   </div>
 
-                  <!-- EIN -->
+                  <!-- Federal EIN -->
                   <div class="flex items-start gap-4">
                     <div class="w-11 h-11 rounded-xl bg-sunrise-teal/10 text-sunrise-teal flex items-center justify-center shrink-0">
                       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -603,12 +692,12 @@
                       </svg>
                     </div>
                     <div>
-                      <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Employer Identification Number (EIN)</p>
+                      <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Federal EIN</p>
                       <p class="text-base font-bold text-sunrise-slate mt-0.5">99-0505549</p>
                     </div>
                   </div>
 
-                  <!-- Address -->
+                  <!-- Physical Address -->
                   <div class="flex items-start gap-4">
                     <div class="w-11 h-11 rounded-xl bg-sunrise-amber/15 text-sunrise-amber flex items-center justify-center shrink-0">
                       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -617,7 +706,7 @@
                       </svg>
                     </div>
                     <div>
-                      <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Mailing &amp; Physical Address</p>
+                      <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Physical &amp; Mailing Address</p>
                       <p class="text-base font-bold text-sunrise-slate mt-0.5">
                         11111 E MISSISSIPPI AVENUE,<br />
                         AURORA CO 80012
@@ -625,46 +714,55 @@
                     </div>
                   </div>
                 </div>
-
-                <!-- Quick Copy Utility -->
-                <div class="pt-4 border-t border-stone-100">
-                  <button type="button" onclick="copyContactDetails()" class="w-full py-2.5 px-4 rounded-xl bg-sunrise-sand hover:bg-stone-200/80 text-sunrise-teal text-sm font-semibold transition-colors flex items-center justify-center gap-2">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                    </svg>
-                    <span id="copy-btn-text">Copy Organization Details</span>
-                  </button>
-                </div>
               </div>
 
-              <!-- Aurora Location Photo Card -->
+              <!-- Stylized Aurora, CO Location Card -->
               <div class="bg-white rounded-3xl overflow-hidden shadow-sm border border-stone-200/90">
-                <img
-                  src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=900&q=80"
-                  alt="Modern welcoming healthcare clinic interior"
-                  onerror="this.src='https://placehold.co/800x400/0F3D3E/FFFFFF?text=Aurora+CO+Office'"
-                  class="w-full h-44 object-cover"
-                />
-                <div class="p-5">
-                  <p class="font-serif font-bold text-sunrise-teal">Aurora, Colorado Office</p>
-                  <p class="text-xs text-slate-600 mt-1">
-                    11111 E MISSISSIPPI AVENUE, AURORA CO 80012 &bull; Monday – Friday: 8:30 AM – 5:00 PM MT
-                  </p>
+                <div class="relative h-44 bg-sunrise-teal overflow-hidden">
+                  <img
+                    src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=900&q=80"
+                    alt="Sunrise Health Care Inc location in Aurora, Colorado"
+                    onerror="this.onerror=null;this.src='https://placehold.co/800x400/0f4c5c/ffffff?text=Aurora+CO+80012';"
+                    class="w-full h-full object-cover opacity-85"
+                  />
+                  <div class="absolute inset-0 bg-gradient-to-t from-sunrise-tealDark/90 via-sunrise-tealDark/30 to-transparent flex items-end p-5">
+                    <div class="text-white">
+                      <span class="inline-block px-2.5 py-0.5 rounded-full bg-sunrise-amber text-white text-[11px] font-bold uppercase tracking-wider mb-1">
+                        Aurora Headquarters
+                      </span>
+                      <p class="font-serif font-bold text-lg">11111 E Mississippi Avenue</p>
+                      <p class="text-xs text-white/85">Aurora, CO 80012 &bull; United States</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="p-5 flex items-center justify-between gap-4">
+                  <div class="text-xs text-slate-600">
+                    <p class="font-semibold text-sunrise-teal">Office Hours</p>
+                    <p>Mon – Fri: 8:30 AM – 5:00 PM MT</p>
+                  </div>
+                  <a
+                    href="https://maps.google.com/?q=11111+E+MISSISSIPPI+AVENUE,+AURORA+CO+80012"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="px-4 py-2 rounded-xl bg-sunrise-teal/10 hover:bg-sunrise-teal text-sunrise-teal hover:text-white text-xs font-bold transition-colors shrink-0"
+                  >
+                    Get Directions &nearr;
+                  </a>
                 </div>
               </div>
             </div>
 
-            <!-- Right Column: Interactive Inquiry Form -->
+            <!-- Right Column: Interactive Contact & Inquiry Form -->
             <div class="lg:col-span-7">
               <div class="bg-white rounded-3xl p-7 sm:p-10 shadow-md border border-stone-200/90">
                 <h2 class="font-serif text-2xl sm:text-3xl font-bold text-sunrise-teal mb-2">
-                  Send Us a Message
+                  Send Us an Inquiry
                 </h2>
                 <p class="text-sm sm:text-base text-slate-600 mb-6">
-                  Complete the form below and our team at <strong>SUNRISE HEALTH CARE INC</strong> will respond promptly. For medical emergencies, please dial <strong>911</strong> immediately.
+                  Complete the form below and our team at <strong>SUNRISE HEALTH CARE INC</strong> will respond promptly. For medical emergencies, please call <strong>911</strong> immediately.
                 </p>
 
-                <!-- Feedback Message Box -->
+                <!-- Instant Confirmation / Validation Banner -->
                 <div id="form-feedback" class="hidden mb-6 p-4 rounded-2xl border text-sm"></div>
 
                 <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-5" novalidate>
@@ -678,7 +776,7 @@
                         id="fullName"
                         name="fullName"
                         required
-                        placeholder="Jane Doe"
+                        placeholder="Jordan Taylor"
                         class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:border-sunrise-teal focus:ring-2 focus:ring-sunrise-teal/20 outline-none transition-all text-sm"
                       />
                     </div>
@@ -691,7 +789,7 @@
                         id="emailAddress"
                         name="emailAddress"
                         required
-                        placeholder="jane@example.com"
+                        placeholder="jordan@example.com"
                         class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:border-sunrise-teal focus:ring-2 focus:ring-sunrise-teal/20 outline-none transition-all text-sm"
                       />
                     </div>
@@ -700,19 +798,19 @@
                   <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
                       <label for="phone" class="block text-sm font-semibold text-sunrise-slate mb-1.5">
-                        Phone Number (Optional)
+                        Phone Number
                       </label>
                       <input
                         type="tel"
                         id="phone"
                         name="phone"
-                        placeholder="(303) 555-0199"
+                        placeholder="(303) 555-0148"
                         class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:border-sunrise-teal focus:ring-2 focus:ring-sunrise-teal/20 outline-none transition-all text-sm"
                       />
                     </div>
                     <div>
                       <label for="topic" class="block text-sm font-semibold text-sunrise-slate mb-1.5">
-                        Inquiry Subject <span class="text-sunrise-amber">*</span>
+                        Inquiry Type <span class="text-sunrise-amber">*</span>
                       </label>
                       <select
                         id="topic"
@@ -720,9 +818,9 @@
                         required
                         class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:border-sunrise-teal focus:ring-2 focus:ring-sunrise-teal/20 outline-none transition-all text-sm bg-white"
                       >
-                        <option value="Community Health Programs">Community Health Programs</option>
-                        <option value="Volunteer & Partnership Inquiry">Volunteer &amp; Partnership Inquiry</option>
-                        <option value="Nonprofit Verification / Donations">Nonprofit Verification / Donations</option>
+                        <option value="Patient Assistance">Patient Assistance</option>
+                        <option value="Volunteer">Volunteer</option>
+                        <option value="Partnership">Partnership</option>
                         <option value="General Question">General Question</option>
                       </select>
                     </div>
@@ -730,14 +828,14 @@
 
                   <div>
                     <label for="message" class="block text-sm font-semibold text-sunrise-slate mb-1.5">
-                      Your Message <span class="text-sunrise-amber">*</span>
+                      Message <span class="text-sunrise-amber">*</span>
                     </label>
                     <textarea
                       id="message"
                       name="message"
                       rows="5"
                       required
-                      placeholder="How can SUNRISE HEALTH CARE INC assist you?"
+                      placeholder="Please share how SUNRISE HEALTH CARE INC can support you..."
                       class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:border-sunrise-teal focus:ring-2 focus:ring-sunrise-teal/20 outline-none transition-all text-sm"
                     ></textarea>
                   </div>
@@ -750,8 +848,8 @@
                       class="mt-1 w-4 h-4 rounded border-stone-300 text-sunrise-teal focus:ring-sunrise-teal"
                     />
                     <label for="privacyConsent" class="text-xs text-slate-600 leading-relaxed">
-                      I consent to SUNRISE HEALTH CARE INC processing my inquiry in accordance with the
-                      <button type="button" onclick="navigateTo('privacy')" class="text-sunrise-teal font-semibold underline">Privacy Policy</button>.
+                      I agree to SUNRISE HEALTH CARE INC handling my inquiry in accordance with the
+                      <a href="#privacy" onclick="navigateTo('privacy'); return false;" class="text-sunrise-teal font-semibold underline">Privacy Policy</a>.
                     </label>
                   </div>
 
@@ -759,7 +857,7 @@
                     type="submit"
                     class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-sunrise-amber hover:bg-sunrise-amberHover text-white font-bold shadow-md hover:shadow-lg transition-all"
                   >
-                    Submit Inquiry
+                    Send Message
                   </button>
                 </form>
               </div>
@@ -773,10 +871,10 @@
     <!-- =========================================================
          PAGE 4: PRIVACY POLICY
     ========================================================== -->
-    <section id="page-privacy" class="page-view hidden">
+    <section id="page-privacy" class="page-view">
       <div class="bg-sunrise-teal text-white py-12 sm:py-16">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <span class="text-xs font-bold uppercase tracking-widest text-sunrise-gold">Legal &amp; Compliance</span>
+          <span class="text-xs font-bold uppercase tracking-widest text-sunrise-gold">Privacy &amp; Data Protection</span>
           <h1 class="font-serif text-3xl sm:text-4xl font-bold mt-2">Privacy Policy</h1>
           <p class="text-white/80 text-sm mt-2">
             Effective Date: January 1, 2025 &bull; SUNRISE HEALTH CARE INC (EIN: 99-0505549) &bull; sunrisehealthcareinc.bond
@@ -787,57 +885,46 @@
       <div class="py-12 sm:py-16 bg-white">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 text-slate-700 leading-relaxed">
           <div class="p-6 rounded-2xl bg-sunrise-cream border border-stone-200 text-sm">
-            <strong>SUNRISE HEALTH CARE INC</strong> (“we,” “our,” or “us”) respects your privacy and is committed to protecting personal information shared with us through <strong>sunrisehealthcareinc.bond</strong> and our community programs.
+            <strong>SUNRISE HEALTH CARE INC</strong> (“we,” “our,” or “us”) is committed to safeguarding your personal privacy and confidentiality whenever you visit <strong>sunrisehealthcareinc.bond</strong> or participate in our community health programs.
           </div>
 
           <div class="space-y-3">
             <h2 class="font-serif text-2xl font-bold text-sunrise-teal">1. Information We Collect</h2>
             <p>
-              When you visit <strong>sunrisehealthcareinc.bond</strong>, submit an inquiry form, sign up for community wellness updates, or make a charitable contribution, we may collect:
+              When you interact with <strong>sunrisehealthcareinc.bond</strong>, submit an inquiry form, or contact our team, we may collect:
             </p>
             <ul class="list-disc pl-6 space-y-1.5 text-sm sm:text-base">
-              <li><strong>Contact Information:</strong> Your name, email address, phone number, and mailing address when voluntarily submitted.</li>
-              <li><strong>Program &amp; Volunteer Inquiries:</strong> Details you choose to include in messages regarding community outreach, workshops, or volunteering.</li>
-              <li><strong>Technical &amp; Usage Data:</strong> Standard browser type, device category, referring pages, and anonymized analytics used solely to ensure site accessibility and security.</li>
+              <li><strong>Contact Details:</strong> Name, email address, telephone number, and mailing address when voluntarily submitted.</li>
+              <li><strong>Program &amp; Outreach Inquiries:</strong> Information provided regarding patient navigation, community wellness workshops, volunteering, or partnerships.</li>
+              <li><strong>Technical &amp; Usage Information:</strong> Non-identifying browser type, device screen dimensions, and basic site navigation telemetry used to maintain security and accessibility.</li>
             </ul>
           </div>
 
           <div class="space-y-3">
-            <h2 class="font-serif text-2xl font-bold text-sunrise-teal">2. How We Use Collected Information</h2>
-            <p>We use your information strictly to fulfill our nonprofit mission, including:</p>
-            <ul class="list-disc pl-6 space-y-1.5 text-sm sm:text-base">
-              <li>Responding to questions sent to <strong>query@sunrisehealthcareinc.bond</strong> or via our website contact form.</li>
-              <li>Coordinating community health screenings, educational events, and resource referrals in Aurora, Colorado.</li>
-              <li>Issuing charitable donation acknowledgments and maintaining accurate nonprofit governance records under EIN <strong>99-0505549</strong>.</li>
-              <li>Improving website usability, mobile responsiveness, and information security.</li>
-            </ul>
-          </div>
-
-          <div class="space-y-3">
-            <h2 class="font-serif text-2xl font-bold text-sunrise-teal">3. Donor &amp; Community Member Confidentiality</h2>
+            <h2 class="font-serif text-2xl font-bold text-sunrise-teal">2. Health Privacy &amp; HIPAA Commitment</h2>
             <p>
-              <strong>SUNRISE HEALTH CARE INC</strong> never sells, rents, trades, or leases donor lists or community member contact details to third parties. Information is shared only with trusted service providers (such as secure email hosting or payment processors) bound by strict confidentiality obligations, or when required by applicable federal or Colorado law.
+              As a community healthcare nonprofit, <strong>SUNRISE HEALTH CARE INC</strong> treats all health-related communications with strict confidentiality. While general website contact forms are intended for administrative and program inquiries rather than medical record transmission, any sensitive wellness details shared with our care navigators are handled in accordance with applicable federal and State of Colorado health privacy standards.
             </p>
           </div>
 
           <div class="space-y-3">
-            <h2 class="font-serif text-2xl font-bold text-sunrise-teal">4. Cookies &amp; Browser Storage</h2>
+            <h2 class="font-serif text-2xl font-bold text-sunrise-teal">3. Donor &amp; Visitor Data Protection</h2>
             <p>
-              Our website uses minimal, essential browser storage and cookies required for core navigation and security. You may adjust your browser settings at any time to decline non-essential cookies without losing access to our informational pages.
+              We never sell, rent, trade, or share donor lists, volunteer rosters, or visitor contact information with third-party marketers. Data is used strictly to deliver community health services, respond to inquiries sent to <strong>query@sunrisehealthcareinc.bond</strong>, and maintain nonprofit governance records under Federal EIN <strong>99-0505549</strong>.
             </p>
           </div>
 
           <div class="space-y-3">
-            <h2 class="font-serif text-2xl font-bold text-sunrise-teal">5. Data Security &amp; Retention</h2>
+            <h2 class="font-serif text-2xl font-bold text-sunrise-teal">4. Cookies &amp; Third-Party Services</h2>
             <p>
-              We implement administrative, technical, and physical safeguards designed to protect personal data against unauthorized access, alteration, or disclosure. Please do not submit sensitive personal medical records through general website contact forms.
+              <strong>sunrisehealthcareinc.bond</strong> uses only essential browser storage and functional cookies required for smooth navigation and security. External map or partner links are governed by their respective privacy policies. You may configure your browser to block cookies at any time.
             </p>
           </div>
 
           <div class="space-y-3">
-            <h2 class="font-serif text-2xl font-bold text-sunrise-teal">6. Your Privacy Rights &amp; Contact Information</h2>
+            <h2 class="font-serif text-2xl font-bold text-sunrise-teal">5. Your Privacy Rights &amp; Contact Information</h2>
             <p>
-              You may request access to, correction of, or deletion of your personal contact information at any time by contacting our Privacy Officer:
+              You have the right to review, update, or request deletion of your personal contact information maintained by us. To exercise these rights or ask privacy questions, please contact:
             </p>
             <div class="p-5 rounded-2xl bg-sunrise-sand border border-stone-200 text-sm space-y-1">
               <p><strong>SUNRISE HEALTH CARE INC</strong></p>
@@ -853,13 +940,13 @@
     <!-- =========================================================
          PAGE 5: TERMS OF USE
     ========================================================== -->
-    <section id="page-terms" class="page-view hidden">
+    <section id="page-terms" class="page-view">
       <div class="bg-sunrise-teal text-white py-12 sm:py-16">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <span class="text-xs font-bold uppercase tracking-widest text-sunrise-gold">Website Governance</span>
           <h1 class="font-serif text-3xl sm:text-4xl font-bold mt-2">Terms of Use</h1>
           <p class="text-white/80 text-sm mt-2">
-            Last Updated: January 1, 2025 &bull; Domain: sunrisehealthcareinc.bond
+            Last Updated: January 1, 2025 &bull; SUNRISE HEALTH CARE INC &bull; sunrisehealthcareinc.bond
           </p>
         </div>
       </div>
@@ -869,57 +956,50 @@
           <div class="space-y-3">
             <h2 class="font-serif text-2xl font-bold text-sunrise-teal">1. Acceptance of Terms</h2>
             <p>
-              By accessing or using <strong>sunrisehealthcareinc.bond</strong> (the “Site”), operated by <strong>SUNRISE HEALTH CARE INC</strong> (EIN: 99-0505549), you agree to be bound by these Terms of Use and all applicable laws and regulations. If you do not agree with any of these terms, please discontinue use of the Site.
+              By accessing or using <strong>sunrisehealthcareinc.bond</strong> (the “Site”), operated by <strong>SUNRISE HEALTH CARE INC</strong> (EIN: 99-0505549), you agree to comply with and be bound by these Terms of Use. If you do not agree with these terms, please refrain from using the Site.
             </p>
           </div>
 
-          <div class="p-6 rounded-2xl bg-amber-50 border border-amber-200/90 space-y-2">
-            <h2 class="font-serif text-xl font-bold text-amber-900">2. Medical &amp; Health Information Disclaimer</h2>
+          <div class="p-6 rounded-2xl bg-amber-50 border border-amber-200 space-y-2">
+            <h2 class="font-serif text-xl font-bold text-amber-900">2. Medical Disclaimer</h2>
             <p class="text-sm sm:text-base text-amber-950/90">
-              All content provided on <strong>sunrisehealthcareinc.bond</strong> is for general educational, informational, and community outreach purposes only. It does not constitute professional medical advice, clinical diagnosis, or treatment, nor does use of this Site establish a clinician-patient relationship. Always seek the advice of a qualified healthcare provider regarding any medical condition. <strong>If you are experiencing a medical emergency, call 911 immediately.</strong>
+              All information published on <strong>sunrisehealthcareinc.bond</strong> is provided strictly for general educational, informational, and community outreach purposes. Nothing on this Site constitutes medical advice, clinical diagnosis, or treatment, nor does use of this Site create a physician-patient relationship. Always consult a licensed healthcare professional regarding any medical condition. <strong>If you are experiencing a medical emergency, call 911 immediately.</strong>
             </p>
           </div>
 
           <div class="space-y-3">
-            <h2 class="font-serif text-2xl font-bold text-sunrise-teal">3. Intellectual Property Rights</h2>
+            <h2 class="font-serif text-2xl font-bold text-sunrise-teal">3. Intellectual Property</h2>
             <p>
-              All text, emblems, graphics, program descriptions, and design elements on this Site are the property of <strong>SUNRISE HEALTH CARE INC</strong> or its licensors and are protected under applicable copyright and trademark laws. You may view, download, or print materials for personal, non-commercial, educational use provided that copyright and nonprofit attribution notices remain intact.
+              All content, emblems, text, graphics, and program descriptions displayed on <strong>sunrisehealthcareinc.bond</strong> are the property of <strong>SUNRISE HEALTH CARE INC</strong> or its licensors and are protected by applicable copyright and trademark laws. You may download or print materials for personal, non-commercial, educational use provided all copyright and nonprofit attribution notices remain intact.
             </p>
           </div>
 
           <div class="space-y-3">
-            <h2 class="font-serif text-2xl font-bold text-sunrise-teal">4. Acceptable Use</h2>
-            <p>You agree not to use <strong>sunrisehealthcareinc.bond</strong> to:</p>
+            <h2 class="font-serif text-2xl font-bold text-sunrise-teal">4. Permitted Use</h2>
+            <p>You agree to use this Site solely for lawful purposes and not to:</p>
             <ul class="list-disc pl-6 space-y-1.5 text-sm sm:text-base">
-              <li>Transmit unlawful, defamatory, misleading, or harmful content.</li>
-              <li>Attempt to gain unauthorized access to Site servers, forms, or administrative systems.</li>
-              <li>Misrepresent your affiliation with SUNRISE HEALTH CARE INC or solicit funds under our name without written authorization.</li>
+              <li>Interfere with Site security, servers, or accessibility for other community members.</li>
+              <li>Submit false, misleading, or defamatory inquiries.</li>
+              <li>Misrepresent your affiliation with SUNRISE HEALTH CARE INC or solicit donations on our behalf without written authorization.</li>
             </ul>
           </div>
 
           <div class="space-y-3">
-            <h2 class="font-serif text-2xl font-bold text-sunrise-teal">5. Third-Party Links</h2>
+            <h2 class="font-serif text-2xl font-bold text-sunrise-teal">5. Limitation of Liability</h2>
             <p>
-              Our Site may reference external public health agencies or community partner websites for convenience. SUNRISE HEALTH CARE INC does not control and is not responsible for the content or privacy practices of external sites.
+              To the maximum extent permitted by law, <strong>SUNRISE HEALTH CARE INC</strong>, its board of directors, staff, and volunteers shall not be liable for any direct, indirect, incidental, or consequential damages resulting from your access to or reliance upon information on <strong>sunrisehealthcareinc.bond</strong>.
             </p>
           </div>
 
           <div class="space-y-3">
-            <h2 class="font-serif text-2xl font-bold text-sunrise-teal">6. Limitation of Liability</h2>
+            <h2 class="font-serif text-2xl font-bold text-sunrise-teal">6. Governing Law &amp; Official Contact</h2>
             <p>
-              To the fullest extent permitted by law, <strong>SUNRISE HEALTH CARE INC</strong>, its directors, officers, employees, and volunteers shall not be liable for any direct, indirect, incidental, or consequential damages arising out of your access to or use of <strong>sunrisehealthcareinc.bond</strong>.
-            </p>
-          </div>
-
-          <div class="space-y-3">
-            <h2 class="font-serif text-2xl font-bold text-sunrise-teal">7. Governing Law &amp; Contact</h2>
-            <p>
-              These Terms of Use are governed by and construed in accordance with the laws of the <strong>State of Colorado</strong>, without regard to conflict-of-law principles. For questions regarding these Terms, contact:
+              These Terms of Use are governed by the laws of the <strong>State of Colorado</strong>, without regard to conflict-of-law principles. For questions regarding these Terms, contact:
             </p>
             <div class="p-5 rounded-2xl bg-sunrise-sand border border-stone-200 text-sm space-y-1">
               <p><strong>SUNRISE HEALTH CARE INC</strong></p>
               <p>EIN: 99-0505549</p>
-              <p>11111 E MISSISSIPPI AVENUE, AURORA CO 80012</p>
+              <p>Address: 11111 E MISSISSIPPI AVENUE, AURORA CO 80012</p>
               <p>Email: <a href="mailto:query@sunrisehealthcareinc.bond" class="text-sunrise-teal font-semibold underline">query@sunrisehealthcareinc.bond</a></p>
             </div>
           </div>
@@ -929,16 +1009,16 @@
 
   </main>
 
-  <!-- Persistent Global Footer -->
-  <footer class="bg-sunrise-teal text-white/90 border-t border-white/10">
+  <!-- Persistent Global Site Footer -->
+  <footer class="bg-sunrise-tealDark text-white/90 border-t border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
 
         <!-- Column 1: Brand & Nonprofit Identity -->
         <div class="lg:col-span-5 space-y-4">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center">
-              <svg class="w-6 h-6 text-sunrise-gold" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <a href="#home" onclick="navigateTo('home'); return false;" class="flex items-center gap-3 group">
+            <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6 text-sunrise-amber" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <circle cx="16" cy="17" r="6" fill="currentColor" />
                 <path d="M16 4V8M7.5 8.5L10.3 11.3M24.5 8.5L21.7 11.3M4 17H8M24 17H28" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
                 <path d="M5 23C9 21 13 21 16 23C19 25 23 25 27 23" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" />
@@ -948,37 +1028,38 @@
               <span class="block font-serif font-bold text-lg text-white">SUNRISE HEALTH CARE INC</span>
               <span class="block text-xs text-sunrise-gold">sunrisehealthcareinc.bond</span>
             </div>
-          </div>
+          </a>
           <p class="text-sm text-white/75 leading-relaxed max-w-md">
             Dedicated to advancing equitable preventive care, wellness education, and compassionate community support across Aurora, Colorado.
           </p>
           <div class="inline-block px-3.5 py-1.5 rounded-lg bg-white/10 text-xs font-semibold text-sunrise-gold border border-white/10">
-            Nonprofit EIN: 99-0505549
+            501(c)(3) Nonprofit &bull; EIN: 99-0505549
           </div>
         </div>
 
         <!-- Column 2: Quick Navigation -->
         <div class="lg:col-span-3 space-y-3">
-          <h3 class="text-xs font-bold uppercase tracking-widest text-sunrise-gold">Quick Links</h3>
+          <h3 class="text-xs font-bold uppercase tracking-widest text-sunrise-gold">Pages</h3>
           <ul class="space-y-2.5 text-sm">
-            <li><button onclick="navigateTo('home')" class="hover:text-sunrise-gold transition-colors">Home</button></li>
-            <li><button onclick="navigateTo('about')" class="hover:text-sunrise-gold transition-colors">About Us</button></li>
-            <li><button onclick="navigateTo('contact')" class="hover:text-sunrise-gold transition-colors">Contact Us</button></li>
-            <li><button onclick="navigateTo('privacy')" class="hover:text-sunrise-gold transition-colors">Privacy Policy</button></li>
-            <li><button onclick="navigateTo('terms')" class="hover:text-sunrise-gold transition-colors">Terms of Use</button></li>
+            <li><a href="#home" onclick="navigateTo('home'); return false;" class="hover:text-sunrise-gold transition-colors">Home</a></li>
+            <li><a href="#about" onclick="navigateTo('about'); return false;" class="hover:text-sunrise-gold transition-colors">About Us</a></li>
+            <li><a href="#contact" onclick="navigateTo('contact'); return false;" class="hover:text-sunrise-gold transition-colors">Contact Us</a></li>
+            <li><a href="#privacy" onclick="navigateTo('privacy'); return false;" class="hover:text-sunrise-gold transition-colors">Privacy Policy</a></li>
+            <li><a href="#terms" onclick="navigateTo('terms'); return false;" class="hover:text-sunrise-gold transition-colors">Terms of Use</a></li>
           </ul>
         </div>
 
-        <!-- Column 3: Official Contact Information -->
+        <!-- Column 3: Official Contact Details -->
         <div class="lg:col-span-4 space-y-3">
-          <h3 class="text-xs font-bold uppercase tracking-widest text-sunrise-gold">Contact &amp; Headquarters</h3>
-          <ul class="space-y-2.5 text-sm text-white/85">
-            <li class="font-semibold text-white">SUNRISE HEALTH CARE INC</li>
-            <li>EIN: 99-0505549</li>
+          <h3 class="text-xs font-bold uppercase tracking-widest text-sunrise-gold">Official Contact Details</h3>
+          <ul class="space-y-2 text-sm text-white/85">
+            <li class="font-bold text-white">SUNRISE HEALTH CARE INC</li>
+            <li>Domain: <span class="text-white">sunrisehealthcareinc.bond</span></li>
+            <li>EIN: <strong class="text-white">99-0505549</strong></li>
             <li>11111 E MISSISSIPPI AVENUE,<br />AURORA CO 80012</li>
             <li>
               Email:
-              <a href="mailto:query@sunrisehealthcareinc.bond" class="text-sunrise-gold hover:underline break-all">
+              <a href="mailto:query@sunrisehealthcareinc.bond" class="text-sunrise-gold hover:underline break-all font-medium">
                 query@sunrisehealthcareinc.bond
               </a>
             </li>
@@ -988,195 +1069,188 @@
       </div>
 
       <!-- Bottom Copyright Bar -->
-      <div class="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-white/65">
+      <div class="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-white/70">
         <p>&copy; <span id="current-year"></span> SUNRISE HEALTH CARE INC (sunrisehealthcareinc.bond). All rights reserved.</p>
         <div class="flex items-center gap-4">
-          <button onclick="navigateTo('privacy')" class="hover:text-white transition-colors">Privacy Policy</button>
+          <a href="#privacy" onclick="navigateTo('privacy'); return false;" class="hover:text-white transition-colors">Privacy Policy</a>
           <span>&bull;</span>
-          <button onclick="navigateTo('terms')" class="hover:text-white transition-colors">Terms of Use</button>
+          <a href="#terms" onclick="navigateTo('terms'); return false;" class="hover:text-white transition-colors">Terms of Use</a>
         </div>
       </div>
     </div>
   </footer>
 
-  <!-- Client-Side Routing & Interactive Logic -->
+  <!-- Clean, Self-Contained Vanilla JavaScript for 100% Reliable Page Switching -->
   <script>
-    // Set current copyright year dynamically
-    document.getElementById('current-year').textContent = new Date().getFullYear();
+    (function () {
+      var VALID_PAGES = ['home', 'about', 'contact', 'privacy', 'terms'];
 
-    // Valid page views
-    const validPages = ['home', 'about', 'contact', 'privacy', 'terms'];
-
-    /**
-     * Navigate cleanly between SPA views and update active states & URL hash
-     */
-    function navigateTo(pageId, updateHash = true) {
-      if (!validPages.includes(pageId)) {
-        pageId = 'home';
+      // Set dynamic copyright year safely
+      var yearEl = document.getElementById('current-year');
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
       }
 
-      // Hide all page sections
-      document.querySelectorAll('.page-view').forEach((section) => {
-        section.classList.add('hidden');
-      });
-
-      // Show selected page section
-      const targetSection = document.getElementById(`page-${pageId}`);
-      if (targetSection) {
-        targetSection.classList.remove('hidden');
-      }
-
-      // Update Desktop Nav active styling
-      document.querySelectorAll('.nav-link').forEach((btn) => {
-        if (btn.dataset.nav === pageId) {
-          btn.classList.add('bg-sunrise-teal/10', 'text-sunrise-teal');
-          btn.classList.remove('text-slate-600', 'hover:text-sunrise-teal', 'hover:bg-sunrise-sand');
-        } else {
-          btn.classList.remove('bg-sunrise-teal/10', 'text-sunrise-teal');
-          btn.classList.add('text-slate-600', 'hover:text-sunrise-teal', 'hover:bg-sunrise-sand');
+      /**
+       * Switch active view immediately using both class and inline style
+       */
+      window.navigateTo = function (pageId, updateHash) {
+        if (typeof updateHash === 'undefined') {
+          updateHash = true;
         }
-      });
 
-      // Update Mobile Nav active styling
-      document.querySelectorAll('.mobile-nav-link').forEach((btn) => {
-        if (btn.dataset.nav === pageId) {
-          btn.classList.add('bg-sunrise-teal/10', 'text-sunrise-teal');
-          btn.classList.remove('text-slate-700', 'hover:bg-sunrise-sand');
-        } else {
-          btn.classList.remove('bg-sunrise-teal/10', 'text-sunrise-teal');
-          btn.classList.add('text-slate-700', 'hover:bg-sunrise-sand');
+        var normalizedId = String(pageId || '').replace(/^#/, '').toLowerCase();
+        if (VALID_PAGES.indexOf(normalizedId) === -1) {
+          normalizedId = 'home';
         }
-      });
 
-      // Close mobile drawer if open
-      const mobileMenu = document.getElementById('mobile-menu');
-      if (!mobileMenu.classList.contains('hidden')) {
-        toggleMobileMenu(false);
-      }
+        // Hide every page section explicitly
+        var sections = document.querySelectorAll('.page-view');
+        for (var i = 0; i < sections.length; i++) {
+          sections[i].classList.remove('active');
+          sections[i].style.display = 'none';
+        }
 
-      // Update URL hash for bookmarkability
-      if (updateHash) {
-        history.replaceState(null, '', `#${pageId}`);
-      }
+        // Show target page section explicitly
+        var target = document.getElementById('page-' + normalizedId);
+        if (target) {
+          target.classList.add('active');
+          target.style.display = 'block';
+        }
 
-      // Smooth scroll to top
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+        // Update active state on desktop and mobile navigation links
+        var navLinks = document.querySelectorAll('[data-nav]');
+        for (var j = 0; j < navLinks.length; j++) {
+          if (navLinks[j].getAttribute('data-nav') === normalizedId) {
+            navLinks[j].classList.add('active-nav');
+          } else {
+            navLinks[j].classList.remove('active-nav');
+          }
+        }
 
-    /**
-     * Toggle Mobile Navigation Drawer
-     */
-    function toggleMobileMenu(forceState) {
-      const menu = document.getElementById('mobile-menu');
-      const openIcon = document.getElementById('menu-icon-open');
-      const closeIcon = document.getElementById('menu-icon-close');
-      const btn = document.getElementById('mobile-menu-btn');
+        // Close mobile drawer if open
+        window.toggleMobileMenu(false);
 
-      const isCurrentlyHidden = menu.classList.contains('hidden');
-      const shouldOpen = typeof forceState === 'boolean' ? forceState : isCurrentlyHidden;
+        // Update URL hash cleanly for back/forward support
+        if (updateHash && window.location.hash !== '#' + normalizedId) {
+          try {
+            history.pushState(null, '', '#' + normalizedId);
+          } catch (e) {
+            window.location.hash = normalizedId;
+          }
+        }
 
-      if (shouldOpen) {
-        menu.classList.remove('hidden');
-        openIcon.classList.add('hidden');
-        closeIcon.classList.remove('hidden');
-        btn.setAttribute('aria-expanded', 'true');
-      } else {
-        menu.classList.add('hidden');
-        openIcon.classList.remove('hidden');
-        closeIcon.classList.add('hidden');
-        btn.setAttribute('aria-expanded', 'false');
-      }
-    }
+        // Scroll to top of viewport immediately
+        window.scrollTo(0, 0);
+      };
 
-    /**
-     * Copy SUNRISE HEALTH CARE INC official details using execCommand fallback
-     */
-    function copyContactDetails() {
-      const details = [
-        'SUNRISE HEALTH CARE INC',
-        'Domain: sunrisehealthcareinc.bond',
-        'EIN: 99-0505549',
-        'Email: query@sunrisehealthcareinc.bond',
-        'Address: 11111 E MISSISSIPPI AVENUE, AURORA CO 80012'
-      ].join('\n');
+      /**
+       * Toggle Mobile Menu Drawer
+       */
+      window.toggleMobileMenu = function (forceState) {
+        var menu = document.getElementById('mobile-menu');
+        var openIcon = document.getElementById('menu-icon-open');
+        var closeIcon = document.getElementById('menu-icon-close');
+        var btn = document.getElementById('mobile-menu-btn');
 
-      const textarea = document.createElement('textarea');
-      textarea.value = details;
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
+        if (!menu) return;
 
-      try {
-        document.execCommand('copy');
-        const btnText = document.getElementById('copy-btn-text');
-        btnText.textContent = 'Copied to Clipboard!';
-        setTimeout(() => {
-          btnText.textContent = 'Copy Organization Details';
-        }, 2500);
-      } catch (err) {
-        console.error('Copy failed', err);
-      } finally {
-        document.body.removeChild(textarea);
-      }
-    }
+        var isHidden = menu.classList.contains('hidden');
+        var shouldOpen = typeof forceState === 'boolean' ? forceState : isHidden;
 
-    /**
-     * Handle Contact Us Form Submission with Validation & Custom Feedback Banner
-     */
-    function handleContactSubmit(event) {
-      event.preventDefault();
-      const feedback = document.getElementById('form-feedback');
-      const name = document.getElementById('fullName').value.trim();
-      const email = document.getElementById('emailAddress').value.trim();
-      const topic = document.getElementById('topic').value;
-      const message = document.getElementById('message').value.trim();
-      const consent = document.getElementById('privacyConsent').checked;
+        if (shouldOpen) {
+          menu.classList.remove('hidden');
+          if (openIcon) openIcon.classList.add('hidden');
+          if (closeIcon) closeIcon.classList.remove('hidden');
+          if (btn) btn.setAttribute('aria-expanded', 'true');
+        } else {
+          menu.classList.add('hidden');
+          if (openIcon) openIcon.classList.remove('hidden');
+          if (closeIcon) closeIcon.classList.add('hidden');
+          if (btn) btn.setAttribute('aria-expanded', 'false');
+        }
+      };
 
-      // Basic validation
-      if (!name || !email || !email.includes('@') || !message || !consent) {
-        feedback.className = 'mb-6 p-4 rounded-2xl border border-red-200 bg-red-50 text-red-800 text-sm';
-        feedback.innerHTML = '<strong>Please complete all required fields:</strong> Ensure your name, a valid email address, your message, and privacy consent are filled in.';
+      /**
+       * Copy Official Email Address with visual feedback
+       */
+      window.copyEmailAddress = function () {
+        var email = 'query@sunrisehealthcareinc.bond';
+        var textarea = document.createElement('textarea');
+        textarea.value = email;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+
+        try {
+          document.execCommand('copy');
+          var label = document.getElementById('copy-email-text');
+          if (label) {
+            label.textContent = 'Copied!';
+            setTimeout(function () {
+              label.textContent = 'Copy Email';
+            }, 2200);
+          }
+        } catch (err) {
+          console.error('Unable to copy email:', err);
+        } finally {
+          document.body.removeChild(textarea);
+        }
+      };
+
+      /**
+       * Handle Contact Form Submission with instant confirmation message
+       */
+      window.handleContactSubmit = function (event) {
+        event.preventDefault();
+        var feedback = document.getElementById('form-feedback');
+        var nameInput = document.getElementById('fullName');
+        var emailInput = document.getElementById('emailAddress');
+        var topicInput = document.getElementById('topic');
+        var messageInput = document.getElementById('message');
+        var consentInput = document.getElementById('privacyConsent');
+
+        var name = nameInput ? nameInput.value.trim() : '';
+        var email = emailInput ? emailInput.value.trim() : '';
+        var topic = topicInput ? topicInput.value : 'General Question';
+        var message = messageInput ? messageInput.value.trim() : '';
+        var consent = consentInput ? consentInput.checked : false;
+
+        if (!name || !email || email.indexOf('@') === -1 || !message || !consent) {
+          feedback.className = 'mb-6 p-4 rounded-2xl border border-red-200 bg-red-50 text-red-800 text-sm';
+          feedback.innerHTML = '<strong>Please complete all required fields:</strong> Enter your name, a valid email address, your message, and check the Privacy Policy box.';
+          feedback.classList.remove('hidden');
+          return;
+        }
+
+        var safeName = name.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        var safeTopic = topic.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+        feedback.className = 'mb-6 p-5 rounded-2xl border border-emerald-200 bg-emerald-50 text-emerald-900 text-sm space-y-1';
+        feedback.innerHTML =
+          '<p class="font-bold text-base">Thank you, ' + safeName + '!</p>' +
+          '<p>Your <strong>' + safeTopic + '</strong> inquiry has been received by <strong>SUNRISE HEALTH CARE INC</strong>.</p>' +
+          '<p class="text-xs text-emerald-800 pt-1">You may also reach us directly at <a href="mailto:query@sunrisehealthcareinc.bond" class="underline font-semibold">query@sunrisehealthcareinc.bond</a>.</p>';
         feedback.classList.remove('hidden');
-        return;
+
+        var form = document.getElementById('contact-form');
+        if (form) form.reset();
+      };
+
+      // Route based on initial URL hash if present
+      function syncFromHash() {
+        var hash = window.location.hash.replace(/^#/, '').toLowerCase();
+        window.navigateTo(VALID_PAGES.indexOf(hash) !== -1 ? hash : 'home', false);
       }
 
-      // Show confirmation message
-      feedback.className = 'mb-6 p-5 rounded-2xl border border-emerald-200 bg-emerald-50 text-emerald-900 text-sm space-y-1';
-      feedback.innerHTML = `
-        <p class="font-bold text-base">Thank you, ${escapeHtml(name)}!</p>
-        <p>Your inquiry regarding <strong>${escapeHtml(topic)}</strong> has been recorded for <strong>SUNRISE HEALTH CARE INC</strong>.</p>
-        <p class="text-xs text-emerald-800 pt-1">You may also reach our team directly at <a href="mailto:query@sunrisehealthcareinc.bond" class="underline font-semibold">query@sunrisehealthcareinc.bond</a>.</p>
-      `;
-      feedback.classList.remove('hidden');
-
-      // Reset form fields
-      document.getElementById('contact-form').reset();
-    }
-
-    /**
-     * Escape HTML characters for safe dynamic rendering
-     */
-    function escapeHtml(str) {
-      return str
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#039;');
-    }
-
-    // Initialize route from URL hash on load
-    window.addEventListener('DOMContentLoaded', () => {
-      const initialHash = window.location.hash.replace('#', '').toLowerCase();
-      navigateTo(validPages.includes(initialHash) ? initialHash : 'home', false);
-    });
-
-    // Listen to browser back/forward hash changes
-    window.addEventListener('hashchange', () => {
-      const hashPage = window.location.hash.replace('#', '').toLowerCase();
-      navigateTo(validPages.includes(hashPage) ? hashPage : 'home', false);
-    });
+      window.addEventListener('hashchange', syncFromHash);
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', syncFromHash);
+      } else {
+        syncFromHash();
+      }
+    })();
   </script>
 </body>
 </html>
